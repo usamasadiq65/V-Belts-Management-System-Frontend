@@ -35,7 +35,7 @@ function isProtectedPath(pathname: string) {
 export async function proxy(req: NextRequest) {
     const { pathname } = req.nextUrl;
 
-    if (pathname.startsWith('/_next') || pathname.startsWith('/favicon') || pathname.startsWith('/api/auth')) {
+    if (pathname.startsWith('/_next') || pathname.startsWith('/favicon') || pathname.startsWith('/api/')) {
         return NextResponse.next();
     }
 
