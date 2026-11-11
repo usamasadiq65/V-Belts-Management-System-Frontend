@@ -6,7 +6,7 @@ export interface AuthJwtPayload {
 
 export async function verifyToken(token: string): Promise<AuthJwtPayload | null> {
     const configuredSecret = process.env.JWT_SECRET;
-    if (!configuredSecret) return null;
+    if (!configuredSecret || configuredSecret.trim().length < 32) return null;
 
     try {
         const secret = new TextEncoder().encode(configuredSecret);
