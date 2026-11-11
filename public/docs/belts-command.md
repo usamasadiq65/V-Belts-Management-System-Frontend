@@ -1,0 +1,1 @@
+PDF_WATERMARK_PROFILE=windows_compat  => put it in backend .env and restart backend server
