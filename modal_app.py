@@ -12,7 +12,11 @@ image = (
         ignore=[".git", "node_modules", ".next", ".env", "*.sqlite", "*.db"],
         copy=True,
     )
-    .run_commands("npm ci", "npm run build")
+    .run_commands(
+        "npm ci",
+        "npm run build",
+        "mkdir -p .next/standalone/.next && cp -R .next/static .next/standalone/.next/static && cp -R public .next/standalone/public && test -d .next/standalone/.next/static && test -d .next/standalone/public",
+    )
 )
 
 
